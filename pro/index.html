@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalVoice Pro — Offline Lifetime License</title>
+  <meta name="description" content="Unlock BYOK AI polishing, custom technical glossaries, foreground app auto-routing, and full history export with a one-time offline Ed25519 license key.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        LocalVoice
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Pro</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">One-Time Purchase · Offline License Key</span>
+        <h1>LocalVoice Pro</h1>
+        <p class="lead">
+          Turn fast offline dictation into polished prose, clean code prompts, and context-aware messages — powered by your own API key or a 100% local LLM, activated with an offline Ed25519 license key.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#purchase">Get Lifetime License</a>
+          <a class="btn btn-secondary" href="../">Back to Overview</a>
+        </div>
+        <p class="meta-note">No account required. No always-online license server. Works in air-gapped environments.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What’s included in Pro</h2>
+        <p class="section-intro">
+          Everything in the Free Edition, plus workflow tools built for developers, writers, and multilingual power users.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>BYOK AI Polishing</h3>
+            <p>Connect any OpenAI-compatible endpoint — OpenAI, DeepSeek, OpenRouter, or a local Ollama / <code>llama.cpp</code> server. A 6-second hard timeout guarantees automatic fallback to your raw offline transcript.</p>
+          </article>
+          <article class="card">
+            <h3>3 Hardened Prompt Presets</h3>
+            <p>Switch between <em>Dev &amp; Prompt</em>, <em>Professional Writing</em>, and <em>Technical English</em>. Transcript boundary isolation and output sanitization prevent small local models from leaking system instructions.</p>
+          </article>
+          <article class="card">
+            <h3>Custom Technical Glossary</h3>
+            <p>Teach the polisher exact spellings for libraries, acronyms, and mixed-language terms (such as <code>CMake</code>, <code>sherpa-onnx</code>, or internal project names).</p>
+          </article>
+          <article class="card">
+            <h3>Foreground App Auto-Routing</h3>
+            <p>Automatically apply the right prompt profile based on the active window — e.g. <code>Code.exe</code>, <code>Cursor.exe</code>, <code>WindowsTerminal.exe</code>, <code>Slack.exe</code>, or custom rules.</p>
+          </article>
+          <article class="card">
+            <h3>Full History Export</h3>
+            <p>Export your local SQLite dictation history whenever you want for backup, archiving, or personal review.</p>
+          </article>
+          <article class="card">
+            <h3>Offline Ed25519 Activation</h3>
+            <p>Activate with a signed <code>LV1.&lt;payload&gt;.&lt;sig&gt;</code> key verified locally on your machine and encrypted per-user with Windows DPAPI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="purchase">
+      <div class="container">
+        <div class="split">
+          <div class="tier tier-featured">
+            <span class="tier-name">Lifetime License</span>
+            <div class="tier-price">One-Time</div>
+            <p class="tier-desc">Pay once, own your offline key forever. No recurring subscriptions or seat check-ins.</p>
+            <ul class="checklist">
+              <li>Instant delivery of your offline <code>LV1</code> license key</li>
+              <li>Activate in Settings → Pro License without internet access</li>
+              <li>API keys encrypted locally with Windows DPAPI</li>
+              <li>Works with both cloud and local OpenAI-compatible LLMs</li>
+            </ul>
+            <a class="btn btn-primary" href="https://example.com/checkout">Purchase Pro License</a>
+          </div>
+          <div class="prose">
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>Do I need an internet connection to activate Pro?</strong><br>
+            No. LocalVoice verifies your Ed25519-signed license key completely offline.</p>
+            <p><strong>Does Pro include AI API credits?</strong><br>
+            No — Pro is Bring Your Own Key (BYOK). You can connect your own OpenAI, DeepSeek, or OpenRouter key, or point it at a free local LLM like Ollama for 100% offline polishing.</p>
+            <p><strong>What happens if my LLM endpoint is slow or offline?</strong><br>
+            LocalVoice enforces a 6-second hard timeout and automatically falls back to your raw offline transcript so your workflow never stalls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LocalVoice — Offline voice dictation for Windows x64.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

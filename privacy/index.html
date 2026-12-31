@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — LocalVoice</title>
+  <meta name="description" content="LocalVoice privacy policy. 100% local speech recognition, zero telemetry, zero cloud audio uploads, and Windows DPAPI encryption for optional secrets.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        LocalVoice
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+        <a href="./" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container prose">
+        <span class="eyebrow">Privacy Policy</span>
+        <h1>Your voice never leaves your machine.</h1>
+        <p class="lead">
+          LocalVoice is designed from first principles for local-only operation. We do not operate speech servers, we do not collect analytics, and we do not require an account.
+        </p>
+
+        <h2>1. Audio &amp; Speech Recognition</h2>
+        <p>
+          All microphone capture, voice activity detection (Silero VAD), and speech-to-text inference (SenseVoice-Small) run strictly on your local Windows CPU. Audio buffers are processed in memory and are never uploaded to LocalVoice or any third party.
+        </p>
+
+        <h2>2. Zero Telemetry &amp; No Accounts</h2>
+        <p>
+          LocalVoice does not include analytics SDKs, usage tracking, advertising identifiers, or background telemetry. Both the Free Edition and LocalVoice Pro operate without user accounts or online license check-ins.
+        </p>
+
+        <h2>3. Local Storage &amp; DPAPI Encryption</h2>
+        <ul>
+          <li><strong>Settings &amp; Secrets:</strong> Optional BYOK API keys and cached Pro license data are encrypted per-user using <strong>Windows DPAPI (<code>CryptProtectData</code>)</strong> under <code>%LOCALAPPDATA%\LocalVoice\</code>.</li>
+          <li><strong>Dictation History:</strong> Saved locally in a per-user SQLite database under <code>%LOCALAPPDATA%\LocalVoice\</code> with configurable retention. You can clear or delete it at any time.</li>
+          <li><strong>Shared Models:</strong> In all-users installations, only read-only ASR model files are stored in <code>%PROGRAMDATA%\LocalVoice\models</code>. Settings, secrets, and history always remain per-user.</li>
+        </ul>
+
+        <h2>4. Optional Network Features</h2>
+        <p>LocalVoice only makes network requests when you explicitly initiate or configure them:</p>
+        <ul>
+          <li><strong>First-Launch Model Download (Slim Installer):</strong> Downloads open-source ASR model weights from GitHub / HuggingFace (or configured mirrors) with SHA-256 verification. Using the Offline Installer eliminates this step completely.</li>
+          <li><strong>BYOK AI Polishing (Pro, Optional):</strong> If you enable AI polishing and configure a remote OpenAI-compatible endpoint (such as OpenAI, DeepSeek, or OpenRouter), your text transcript is sent directly from your PC to the endpoint you configured, governed by that provider’s privacy policy. If you configure a local LLM (such as Ollama or <code>llama.cpp</code> on <code>localhost</code>), transcripts remain 100% on your machine.</li>
+        </ul>
+
+        <h2>5. Privacy-Safe Logs &amp; Crash Diagnostics</h2>
+        <p>
+          Rolling local diagnostic logs (<code>%LOCALAPPDATA%\LocalVoice\logs\localvoice.log</code>) and crash minidumps are stored only on your device and are never uploaded automatically. Logs are engineered to exclude API keys, license keys, and dictated transcripts.
+        </p>
+
+        <h2>6. Website Privacy</h2>
+        <p>
+          This static website uses no cookies, no third-party scripts, no external web fonts, and no analytics trackers.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LocalVoice — Offline voice dictation for Windows x64.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

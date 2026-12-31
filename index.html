@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalVoice — 100% Offline Voice Dictation for Windows</title>
+  <meta name="description" content="Native C++20 offline voice dictation for Windows x64. Under 500 ms on CPU, zero cloud audio uploads, lossless clipboard preservation.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        LocalVoice
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./pro/">Pro</a>
+        <a href="./privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Windows 10 / 11 x64 · Native C++20 &amp; Qt6</span>
+        <h1>Offline voice dictation that stays on your machine.</h1>
+        <p class="lead">
+          Press and hold a global hotkey anywhere on Windows, speak naturally in English, Chinese, or mixed technical speech, and watch text land at your cursor in under 500 ms — with zero cloud audio uploads, zero Electron bloat, and zero telemetry.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download">Download for Windows</a>
+          <a class="btn btn-secondary" href="./pro/">Explore LocalVoice Pro</a>
+        </div>
+        <p class="meta-note">Free edition includes unlimited offline dictation. No account required.</p>
+
+        <div class="metrics" aria-label="Key specifications">
+          <div>
+            <div class="metric-value">&lt; 500 ms</div>
+            <div class="metric-label">Local CPU inference</div>
+          </div>
+          <div>
+            <div class="metric-value">0 bytes</div>
+            <div class="metric-label">Audio sent to the cloud</div>
+          </div>
+          <div>
+            <div class="metric-value">5 languages</div>
+            <div class="metric-label">EN · ZH · JA · KO · YUE</div>
+          </div>
+          <div>
+            <div class="metric-value">~16 MB</div>
+            <div class="metric-label">Slim native installer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Engineered for real Windows workflows</h2>
+        <p class="section-intro">
+          Built from the ground up with Win32 isolation, WASAPI audio, and local ONNX inference so dictation feels instantaneous and invisible.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Fast local ASR + Silero VAD</h3>
+            <p>Runs SenseVoice-Small (int8) with automatic punctuation and ITN on a dedicated worker thread. Voice activity detection keeps silence from hallucinating text.</p>
+          </article>
+          <article class="card">
+            <h3>Non-focusing overlay pill</h3>
+            <p>A minimal always-on-top waveform pill using Win32 <code>WS_EX_NOACTIVATE</code> that never steals caret focus from your editor, terminal, or browser.</p>
+          </article>
+          <article class="card">
+            <h3>Lossless clipboard injection</h3>
+            <p>Snapshots your clipboard (text or images), pastes cleanly, verifies clipboard sequence integrity, and restores your original clipboard automatically.</p>
+          </article>
+          <article class="card">
+            <h3>Push-to-talk &amp; hands-free lock</h3>
+            <p>Hold your global hotkey to dictate or double-tap to lock recording. Configurable keys including Right Alt, Left Alt, Right Ctrl, F8, F9, and Caps Lock.</p>
+          </article>
+          <article class="card">
+            <h3>Bluetooth HFP &amp; sleep resilient</h3>
+            <p>Maintains a paired WASAPI keepalive for Bluetooth headsets to prevent audio clipping, restores A2DP stereo immediately on stop, and recovers after sleep.</p>
+          </article>
+          <article class="card">
+            <h3>Searchable local history</h3>
+            <p>Stores recent transcripts locally in SQLite with instant search and configurable retention. Optional bilingual interface in English and Simplified Chinese.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <h2>Free vs. Pro</h2>
+        <p class="section-intro">
+          Core offline dictation is free forever. Upgrade once with an offline Ed25519 license key for BYOK AI polishing and developer automation.
+        </p>
+        <div class="split">
+          <div class="tier">
+            <span class="tier-name">Free Edition</span>
+            <div class="tier-price">$0</div>
+            <p class="tier-desc">Unlimited offline voice dictation on Windows x64.</p>
+            <ul class="checklist">
+              <li>SenseVoice-Small int8 + Silero VAD local CPU engine</li>
+              <li>Global push-to-talk &amp; double-tap hands-free lock</li>
+              <li>Lossless clipboard preservation &amp; UIPI safety</li>
+              <li>Local SQLite history with instant search</li>
+              <li>Slim (~16 MB) or self-contained Offline (~163 MB) installer</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://github.com/OWNER/local-voice/releases/latest">Download Installer</a>
+          </div>
+          <div class="tier tier-featured">
+            <span class="tier-name">LocalVoice Pro</span>
+            <div class="tier-price">Lifetime</div>
+            <p class="tier-desc">Offline Ed25519 license key. No subscription, no account.</p>
+            <ul class="checklist">
+              <li>BYOK AI polishing (OpenAI, DeepSeek, OpenRouter, or local Ollama)</li>
+              <li>3 built-in prompt presets with anti-leakage hardening</li>
+              <li>Custom technical glossary for code &amp; domain terms</li>
+              <li>Foreground app auto-routing (VS Code, Cursor, Terminal, Slack)</li>
+              <li>Full local history export</li>
+            </ul>
+            <a class="btn btn-primary" href="./pro/">See Pro Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LocalVoice — Offline voice dictation for Windows x64.</span>
+      <div class="footer-links">
+        <a href="./pro/">Pro</a>
+        <a href="./privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
