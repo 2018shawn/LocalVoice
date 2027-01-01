@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BYOK Quick Setup Guide — LocalVoice</title>
+  <meta name="description" content="Configure OpenAI, DeepSeek, OpenRouter, or a 100% local Ollama endpoint for LocalVoice Pro BYOK AI polishing.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="24" height="24" aria-hidden="true">
+        LocalVoice
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+        <a href="./" aria-current="page">BYOK Guide</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../licenses/">Open Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">LocalVoice Pro · OpenAI-Compatible Polishing</span>
+        <h1>BYOK Quick Setup Guide</h1>
+        <p class="lead">
+          Connect OpenAI, DeepSeek, OpenRouter, or a 100% local Ollama / <code>llama.cpp</code> server to polish your offline transcripts — with DPAPI-encrypted keys and a 6-second hard timeout that always falls back to raw dictation.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#providers">Provider Reference</a>
+          <a class="btn btn-secondary" href="#ollama">Local Ollama Setup</a>
+          <a class="btn btn-secondary" href="../pro/">Explore Pro</a>
+        </div>
+        <p class="meta-note">Audio recognition always runs locally on your CPU. BYOK polishing only sends the resulting text to the endpoint you configure.</p>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="container prose">
+        <h2>1. 60-Second Setup in LocalVoice</h2>
+        <ol>
+          <li>Right-click the LocalVoice system tray icon and open <strong>Settings → AI Polish (Pro)</strong>. (Requires an activated offline key in <strong>Settings → License</strong>.)</li>
+          <li>Check <strong>Enable BYOK OpenAI-compatible AI polishing (6s timeout fallback)</strong>.</li>
+          <li>Enter your <strong>Base URL</strong>, <strong>Model Name</strong>, and <strong>API Key</strong> (leave API Key blank for local Ollama / <code>llama.cpp</code>).</li>
+          <li>Select a <strong>Default Scene Preset</strong> (<em>Dev &amp; Prompt</em>, <em>Professional Writing</em>, or <em>Technical English</em>) and adjust <strong>Hard Timeout</strong> if desired (<code>1000–6000 ms</code>, default <code>6000 ms</code>).</li>
+          <li>Click <strong>Test Connection</strong> to verify reachability and measure latency. Settings save automatically.</li>
+        </ol>
+
+        <div class="callout">
+          <p><strong>Endpoint URL normalization:</strong> Enter either a <code>/v1</code> base URL (e.g. <code>https://api.openai.com/v1</code>) or a full <code>/chat/completions</code> URL. LocalVoice automatically appends <code>/chat/completions</code> (or <code>/v1/chat/completions</code> for a bare host URL) without duplicating path segments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="providers">
+      <div class="container">
+        <h2>2. Provider Quick Reference</h2>
+        <p class="section-intro">
+          Any OpenAI Chat Completions (<code>/chat/completions</code>) compatible provider works. Fast, non-reasoning models are recommended so polishing finishes well under the 6-second timeout.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Base URL</th>
+                <th>Recommended Models</th>
+                <th>API Key</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>OpenAI</strong></td>
+                <td><code>https://api.openai.com/v1</code></td>
+                <td><code>gpt-4o-mini</code>, <code>gpt-4.1-mini</code></td>
+                <td>Required (<code>sk-...</code>)</td>
+                <td>Low latency; strong English, Chinese, and mixed technical editing.</td>
+              </tr>
+              <tr>
+                <td><strong>DeepSeek</strong></td>
+                <td><code>https://api.deepseek.com/v1</code></td>
+                <td><code>deepseek-chat</code></td>
+                <td>Required (<code>sk-...</code>)</td>
+                <td>Great cost/quality for ZH/EN technical speech. Prefer <code>deepseek-chat</code> over slower reasoning models.</td>
+              </tr>
+              <tr>
+                <td><strong>OpenRouter</strong></td>
+                <td><code>https://openrouter.ai/api/v1</code></td>
+                <td><code>openai/gpt-4o-mini</code>, <code>google/gemini-2.5-flash</code>, <code>anthropic/claude-3.5-haiku</code></td>
+                <td>Required (<code>sk-or-v1-...</code>)</td>
+                <td>Single key for many models. Pick low-latency variants for real-time dictation.</td>
+              </tr>
+              <tr>
+                <td><strong>Local Ollama</strong></td>
+                <td><code>http://127.0.0.1:11434/v1</code></td>
+                <td><code>qwen2.5:3b</code>, <code>qwen2.5:7b</code>, <code>llama3.2:3b</code></td>
+                <td>Optional (leave blank)</td>
+                <td>100% offline. LocalVoice automatically bypasses system HTTP proxies for <code>127.0.0.1</code> / <code>localhost</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ollama">
+      <div class="container prose">
+        <h2>3. 100% Offline Polishing with Local Ollama</h2>
+        <p>
+          If you want AI polishing with zero cloud traffic at all, run a compact instruction model locally via <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a> (or any local OpenAI-compatible server such as <code>llama-server</code> from <code>llama.cpp</code> or LM Studio).
+        </p>
+
+        <h3>Step A — Pull a fast local model</h3>
+        <pre><code># Multilingual (EN / ZH / mixed technical speech):
+ollama pull qwen2.5:3b
+
+# English-focused lightweight option:
+ollama pull llama3.2:3b</code></pre>
+
+        <h3>Step B — Confirm the local server is running</h3>
+        <p>
+          On Windows, Ollama runs in the system tray and listens on <code>http://127.0.0.1:11434</code> by default. If it is not running, start it in a terminal with <code>ollama serve</code> and verify installed model tags with <code>ollama list</code>.
+        </p>
+
+        <h3>Step C — Configure LocalVoice</h3>
+        <ul>
+          <li><strong>Base URL:</strong> <code>http://127.0.0.1:11434/v1</code></li>
+          <li><strong>Model Name:</strong> <code>qwen2.5:3b</code> (match the exact tag shown in <code>ollama list</code>)</li>
+          <li><strong>API Key:</strong> leave empty</li>
+          <li>Click <strong>Test Connection</strong> — the first call may warm up the model in RAM/VRAM; subsequent calls typically complete in under a second on GPU or a few seconds on CPU.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Using <code>llama.cpp</code> or LM Studio instead?</strong> Point <strong>Base URL</strong> to <code>http://127.0.0.1:8080/v1</code> (<code>llama-server</code>) or <code>http://127.0.0.1:1234/v1</code> (LM Studio) and leave the API Key blank. LocalVoice automatically skips your Windows system proxy for loopback addresses (<code>127.0.0.1</code>, <code>localhost</code>, <code>::1</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="container">
+        <h2>4. Reliability, Privacy &amp; Power-User Tips</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>6-Second Hard Timeout</h3>
+            <p>If your network drops, an endpoint returns HTTP 401/429/5xx, or a cold local model takes longer than the timeout, LocalVoice automatically pastes your raw offline transcript so you never lose speech.</p>
+          </article>
+          <article class="card">
+            <h3>DPAPI Key Encryption</h3>
+            <p>Your API key is encrypted per-user with Windows DPAPI (<code>CryptProtectData</code>) in <code>%LOCALAPPDATA%\LocalVoice\settings.json</code> and is never written to diagnostic logs.</p>
+          </article>
+          <article class="card">
+            <h3>Anti-Leakage Hardening</h3>
+            <p>Transcripts are wrapped in strict <code>&lt;transcript&gt;</code> boundaries, and leaked <code>&lt;think&gt;</code> blocks or prompt tags are stripped before pasting — keeping small local models clean.</p>
+          </article>
+          <article class="card">
+            <h3>Glossary &amp; App Auto-Routing</h3>
+            <p>Open <strong>Settings → Glossary &amp; Routing (Pro)</strong> to enforce spellings (e.g. <code>CMake</code>, <code>sherpa-onnx</code>) and switch presets automatically per active app (<code>Code.exe</code>, <code>WindowsTerminal.exe</code>, <code>Slack.exe</code>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <h2>Troubleshooting &amp; Community Tips</h2>
+        <ul>
+          <li><strong>HTTP 401 Authentication Failed:</strong> Double-check that your API key matches the selected Base URL and has no leading/trailing spaces or expired credits.</li>
+          <li><strong>Local Ollama times out on first request:</strong> The first run loads weights into memory. Run <code>ollama run qwen2.5:3b "ping"</code> once to warm it up, or switch to a smaller quantized model (e.g. <code>3b</code> instead of <code>14b</code>).</li>
+          <li><strong>Still stuck?</strong> Share your question in <a href="https://github.com/2018shawn/LocalVoice/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a> or report a bug via <a href="https://github.com/2018shawn/LocalVoice/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> (you can attach <code>%LOCALAPPDATA%\LocalVoice\logs\localvoice.log</code>; logs never include API keys or transcripts).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LocalVoice — Offline voice dictation for Windows x64.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+        <a href="./">BYOK Guide</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../licenses/">Open Source</a>
+        <a href="https://github.com/2018shawn/LocalVoice/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+        <a href="https://github.com/2018shawn/LocalVoice/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

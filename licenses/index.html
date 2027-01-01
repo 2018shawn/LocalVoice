@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Source Compliance &amp; LGPLv3 — LocalVoice</title>
+  <meta name="description" content="Open-source software notices, third-party licenses, and step-by-step GNU LGPLv3 Qt 6 dynamic library replacement guide for LocalVoice.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="24" height="24" aria-hidden="true">
+        LocalVoice
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+        <a href="../byok/">BYOK Guide</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="./" aria-current="page">Open Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container prose">
+        <span class="eyebrow">Open-Source Compliance · GNU LGPLv3</span>
+        <h1>Open-source licenses &amp; Qt 6 DLL replacement guide.</h1>
+        <p class="lead">
+          LocalVoice dynamically links unmodified Qt 6 libraries under GNU LGPLv3 Section 4 and ships complete third-party notices and verbatim license texts with every installation.
+        </p>
+
+        <h2>1. Bundled License Notices &amp; EULA Exception</h2>
+        <p>
+          Every LocalVoice installation (both the Slim and Offline Windows installers) places the following compliance files directly in the installation root, and exposes one-click access to all of them under <strong>Settings → About</strong>:
+        </p>
+        <ul>
+          <li><code>THIRD_PARTY_LICENSES.txt</code> — complete attribution and license list for all bundled components.</li>
+          <li><code>LICENSE.LGPLv3.txt</code> — verbatim GNU Lesser General Public License, Version 3.</li>
+          <li><code>LICENSE.GPLv3.txt</code> — verbatim GNU General Public License, Version 3 (referenced by LGPLv3).</li>
+          <li><code>LICENSE.APACHE-2.0.txt</code> — verbatim Apache License, Version 2.0 (for <code>sherpa-onnx</code>).</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>LGPLv3 EULA Exception:</strong> Nothing in the LocalVoice End-User License Agreement restricts modifying the dynamically linked Qt 6 libraries, replacing them in the installation directory with interface-compatible builds, or reverse engineering LocalVoice solely to debug such modifications, in full compliance with GNU LGPLv3 Section 4.</p>
+        </div>
+
+        <h2 id="lgplv3-replacement">2. Replacing Qt 6 Dynamic Libraries (GNU LGPLv3)</h2>
+        <p>
+          LocalVoice links <strong>Qt 6</strong> strictly as unmodified dynamic shared libraries (DLLs) in accordance with GNU LGPLv3 Section 4(d)(1). End users can replace the bundled Qt 6 DLLs with their own ABI-compatible builds at any time.
+        </p>
+
+        <h3>Build Environment &amp; Source Code</h3>
+        <ul>
+          <li><strong>Architecture &amp; ABI:</strong> Windows x64 (<code>x86_64</code>), MSVC x64 Release dynamic CRT (<code>msvc2022_64</code> ABI, C++20).</li>
+          <li><strong>Qt 6 Reference Version:</strong> Built against unmodified <strong>Qt 6.12.1</strong> (<code>Core</code>, <code>Gui</code>, <code>Widgets</code>, <code>Network</code>, <code>Sql</code>). Any binary-compatible Qt 6.x MSVC x64 Release build matching the Qt 6 ABI may be substituted.</li>
+          <li><strong>Official Qt Source Archives:</strong> <a href="https://download.qt.io/official_releases/qt/" target="_blank" rel="noopener noreferrer">https://download.qt.io/official_releases/qt/</a></li>
+          <li><strong>Official Qt Git Repository:</strong> <a href="https://code.qt.io/cgit/qt/qtbase.git/" target="_blank" rel="noopener noreferrer">https://code.qt.io/cgit/qt/qtbase.git/</a></li>
+        </ul>
+
+        <h3>Bundled Qt 6 Files in the Installation Directory</h3>
+        <p>
+          Default install location is <code>%LOCALAPPDATA%\Programs\LocalVoice\</code> (per-user install) or <code>C:\Program Files\LocalVoice\</code> (all-users install):
+        </p>
+        <pre><code>LocalVoice\
+├── Qt6Core.dll
+├── Qt6Gui.dll
+├── Qt6Widgets.dll
+├── Qt6Network.dll
+├── Qt6Sql.dll
+├── platforms\qwindows.dll
+├── styles\qmodernwindowsstyle.dll
+├── imageformats\qico.dll
+├── sqldrivers\qsqlite.dll
+└── tls\
+    ├── qschannelbackend.dll
+    └── qcertonlybackend.dll</code></pre>
+
+        <h3>Step-by-Step Replacement Instructions</h3>
+        <ol>
+          <li><strong>Exit LocalVoice completely:</strong> Right-click the LocalVoice tray icon and select <strong>Quit</strong>. Verify that <code>LocalVoice.exe</code> is not running in Task Manager.</li>
+          <li><strong>Build or obtain an ABI-compatible Qt 6:</strong> Download the Qt 6 <code>qtbase</code> source archive from <a href="https://download.qt.io/official_releases/qt/" target="_blank" rel="noopener noreferrer">download.qt.io</a> and build a Windows x64 Release configuration with MSVC (including the Windows platform plugin, SQLite SQL driver, and Schannel TLS backend), or use an existing compatible Qt 6 MSVC x64 Release build.</li>
+          <li><strong>Back up the original files:</strong> Copy the existing <code>Qt6*.dll</code> files and the <code>platforms</code>, <code>styles</code>, <code>imageformats</code>, <code>sqldrivers</code>, and <code>tls</code> subdirectories to a safe backup location.</li>
+          <li><strong>Replace the DLLs and matching plugins:</strong> Copy your compiled <code>Qt6Core.dll</code>, <code>Qt6Gui.dll</code>, <code>Qt6Widgets.dll</code>, <code>Qt6Network.dll</code>, and <code>Qt6Sql.dll</code> into the installation root, and replace the matching Qt plugin DLLs listed above from the exact same Qt build so core libraries and plugins share the same Qt version.</li>
+          <li><strong>Launch and verify:</strong> Run <code>LocalVoice.exe</code> and open <strong>Settings → About</strong> (or inspect <code>%LOCALAPPDATA%\LocalVoice\logs\localvoice.log</code>) to confirm normal startup.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="container">
+        <h2>3. Third-Party Components Summary</h2>
+        <p class="section-intro">
+          Below is a summary of open-source and redistributable components used by LocalVoice. Full copyright notices and license texts are included in <code>THIRD_PARTY_LICENSES.txt</code>.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>License</th>
+                <th>Bundled Artifacts</th>
+                <th>Upstream Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Qt 6</strong> (Core, Gui, Widgets, Network, Sql)</td>
+                <td>GNU LGPLv3</td>
+                <td><code>Qt6*.dll</code> &amp; Qt plugins</td>
+                <td><a href="https://download.qt.io/official_releases/qt/" target="_blank" rel="noopener noreferrer">download.qt.io</a> · <a href="https://code.qt.io/cgit/qt/qtbase.git/" target="_blank" rel="noopener noreferrer">qtbase.git</a></td>
+              </tr>
+              <tr>
+                <td><strong>sherpa-onnx</strong></td>
+                <td>Apache-2.0</td>
+                <td><code>sherpa-onnx-c-api.dll</code></td>
+                <td><a href="https://github.com/k2-fsa/sherpa-onnx" target="_blank" rel="noopener noreferrer">github.com/k2-fsa/sherpa-onnx</a></td>
+              </tr>
+              <tr>
+                <td><strong>ONNX Runtime</strong></td>
+                <td>MIT</td>
+                <td><code>onnxruntime.dll</code>, <code>onnxruntime_providers_shared.dll</code></td>
+                <td><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">github.com/microsoft/onnxruntime</a></td>
+              </tr>
+              <tr>
+                <td><strong>miniaudio</strong></td>
+                <td>Unlicense / MIT-0</td>
+                <td>Compiled into <code>LocalVoice.exe</code></td>
+                <td><a href="https://github.com/mackron/miniaudio" target="_blank" rel="noopener noreferrer">github.com/mackron/miniaudio</a></td>
+              </tr>
+              <tr>
+                <td><strong>SenseVoice-Small</strong></td>
+                <td>FunASR <code>MODEL_LICENSE</code></td>
+                <td>Offline ASR weights (bundled or downloaded)</td>
+                <td><a href="https://github.com/FunAudioLLM/SenseVoice" target="_blank" rel="noopener noreferrer">github.com/FunAudioLLM/SenseVoice</a></td>
+              </tr>
+              <tr>
+                <td><strong>Silero VAD</strong></td>
+                <td>MIT</td>
+                <td>Offline VAD weights (bundled or downloaded)</td>
+                <td><a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener noreferrer">github.com/snakers4/silero-vad</a></td>
+              </tr>
+              <tr>
+                <td><strong>MSVC x64 CRT Runtime</strong></td>
+                <td>Microsoft Visual Studio License Terms</td>
+                <td><code>msvcp140*.dll</code>, <code>vcruntime140*.dll</code>, <code>concrt140.dll</code></td>
+                <td>Microsoft Corporation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="meta-note">
+          Questions about licensing or compliance? Open a thread in <a class="inline-link" href="https://github.com/2018shawn/LocalVoice/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a> or file a report in <a class="inline-link" href="https://github.com/2018shawn/LocalVoice/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LocalVoice — Offline voice dictation for Windows x64.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../pro/">Pro</a>
+        <a href="../byok/">BYOK Guide</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="./">Open Source</a>
+        <a href="https://github.com/2018shawn/LocalVoice/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+        <a href="https://github.com/2018shawn/LocalVoice/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
